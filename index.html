@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantradanza | Estudio de Danza, Pilates y Yoga</title>
+    
+    <!-- Tailwind CSS vía CDN (no hace falta instalar nada) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (títulos) y Plus Jakarta Sans (textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons vía CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de colores y tipografías personalizadas para Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF7F2',
+                        arena: '#F2EBE1',
+                        terracota: '#B86B4B',
+                        'terracota-oscuro': '#9E573A',
+                        salvia: '#5E7160',
+                        'salvia-claro': '#E8EFE9',
+                        carbon: '#2C2A28',
+                        gris: '#6B6661',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos sutiles adicionales */
+        body {
+            background-color: #FAF7F2;
+            color: #2C2A28;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Animación suave para el modal */
+        .modal-fade {
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracota/20 selection:text-carbon">
+
+    <!-- ========================================== -->
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA (STICKY)       -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-crema/90 backdrop-blur-md border-b border-carbon/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-terracota/15 flex items-center justify-center text-terracota group-hover:bg-terracota group-hover:text-white transition-colors">
+                        <i data-lucide="flower-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif-title text-2xl font-bold tracking-tight text-carbon block leading-none">Mantradanza</span>
+                        <span class="text-[11px] uppercase tracking-widest text-gris font-medium">Danza · Pilates · Yoga</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gris">
+                    <a href="#disciplinas" class="hover:text-terracota transition-colors">Clases</a>
+                    <a href="#horarios" class="hover:text-terracota transition-colors">Horarios</a>
+                    <a href="#videos" class="hover:text-terracota transition-colors">Videos</a>
+                    <a href="#estudio" class="hover:text-terracota transition-colors">El Estudio</a>
+                </nav>
+
+                <!-- Botón CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a id="nav-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-salvia hover:bg-salvia/90 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-sm transition-all hover:shadow">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa (Celular) -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-carbon hover:bg-arena transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-carbon/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#disciplinas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-carbon hover:bg-crema">Clases</a>
+            <a href="#horarios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-carbon hover:bg-crema">Horarios</a>
+            <a href="#videos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-carbon hover:bg-crema">Videos</a>
+            <a href="#estudio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-carbon hover:bg-crema">El Estudio</a>
+            <div class="pt-2">
+                <a id="mobile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-salvia text-white font-medium px-5 py-3.5 rounded-xl">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO PRINCIPAL                          -->
+    <!-- ========================================== -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Detalles orgánicos de fondo -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-terracota/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-80 h-80 bg-salvia/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna Texto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-salvia-claro text-salvia text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Movimiento consciente · Todos los niveles
+                    </div>
+                    
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-semibold text-carbon leading-[1.05] tracking-tight">
+                        Habitá tu cuerpo con <span class="italic text-terracota font-normal">calma, fuerza y ritmo</span>.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gris max-w-xl leading-relaxed">
+                        En <strong>Mantradanza</strong> combinamos Danza, Pilates y Yoga en grupos reducidos para que entrenes a tu ritmo, liberes tensiones y disfrutes moverte sin presiones.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#horarios" class="inline-flex items-center justify-center gap-2 bg-terracota hover:bg-terracota-oscuro text-white font-medium px-7 py-3.5 rounded-full shadow-sm transition-all">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            Ver horarios
+                        </a>
+                        <a id="hero-prueba-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-arena text-carbon border border-carbon/15 font-medium px-7 py-3.5 rounded-full transition-all">
+                            <i data-lucide="heart-handshake" class="w-4 h-4 text-terracota"></i>
+                            Pedir clase de prueba
+                        </a>
+                    </div>
+
+                    <!-- Pequeños indicadores de confianza -->
+                    <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-gris">
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-salvia"></i>
+                            No necesitás experiencia previa
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-salvia"></i>
+                            Atención personalizada
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Columna Visual: Tarjeta de los 3 Pilares -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-carbon/5 border border-carbon/5 relative">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-arena">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-gris font-semibold">Nuestros 3 pilares</p>
+                                <h2 class="text-2xl font-semibold text-carbon">Un espacio, tres caminos</h2>
+                            </div>
+                            <a href="https://www.instagram.com/pilates_mantra" target="_blank" rel="noopener noreferrer"
+                               class="w-10 h-10 rounded-full bg-crema hover:bg-terracota hover:text-white text-terracota flex items-center justify-center transition-colors"
+                               title="Ver Instagram @pilates_mantra">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Pilar 1 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-crema/80 hover:bg-arena/70 transition-colors">
+                                <div class="w-11 h-11 rounded-xl bg-terracota/15 text-terracota flex items-center justify-center shrink-0">
+                                    <i data-lucide="activity" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-carbon leading-tight">Pilates</h3>
+                                    <p class="text-sm text-gris mt-0.5">Postura, fuerza abdominal, flexibilidad y cuidado de la columna.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pilar 2 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-salvia-claro/60 hover:bg-salvia-claro transition-colors">
+                                <div class="w-11 h-11 rounded-xl bg-salvia/15 text-salvia flex items-center justify-center shrink-0">
+                                    <i data-lucide="sun" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-carbon leading-tight">Yoga</h3>
+                                    <p class="text-sm text-gris mt-0.5">Respiración consciente, movilidad suave y pausa mental.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pilar 3 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-crema/80 hover:bg-arena/70 transition-colors">
+                                <div class="w-11 h-11 rounded-xl bg-amber-700/15 text-amber-800 flex items-center justify-center shrink-0">
+                                    <i data-lucide="music" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-carbon leading-tight">Danza</h3>
+                                    <p class="text-sm text-gris mt-0.5">Expresión corporal, ritmo, coordinación y disfrute en movimiento.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. SECCIÓN NUESTRAS DISCIPLINAS            -->
+    <!-- ========================================== -->
+    <section id="disciplinas" class="py-20 bg-white border-y border-carbon/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-terracota">Qué hacemos en clase</span>
+                <h2 class="text-4xl sm:text-5xl font-semibold text-carbon mt-2">Nuestras Disciplinas</h2>
+                <p class="text-gris mt-3">Cada práctica está pensada para acompañarte según tu cuerpo y tus objetivos. Podés combinarlas durante la semana.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta Pilates -->
+                <article class="bg-crema rounded-3xl p-7 border border-carbon/5 flex flex-col justify-between hover:shadow-lg hover:shadow-carbon/5 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-terracota/15 text-terracota text-xs font-semibold">Fuerza & Postura</span>
+                            <i data-lucide="activity" class="w-6 h-6 text-terracota"></i>
+                        </div>
+                        <h3 class="text-3xl font-semibold text-carbon mb-3">Pilates</h3>
+                        <p class="text-sm text-gris leading-relaxed mb-5">
+                            Trabajamos el centro del cuerpo (core), la alineación de la espalda y la tonificación sin impacto en las articulaciones. Ideal para aliviar dolores posturales y ganar estabilidad.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-carbon/90 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracota shrink-0 mt-0.5"></i>
+                                <span><strong>Nivel:</strong> Principiante a avanzado (adaptado).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracota shrink-0 mt-0.5"></i>
+                                <span><strong>Beneficios:</strong> Mejor postura, fuerza y elongación.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-terracota shrink-0 mt-0.5"></i>
+                                <span><strong>Qué traer:</strong> Ropa cómoda, medias antideslizantes y agua.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="filtrarDesdeDisciplina('Pilates')"
+                            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-terracota hover:text-white text-terracota border border-terracota/30 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                        Ver horarios de Pilates
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- Tarjeta Yoga -->
+                <article class="bg-crema rounded-3xl p-7 border border-carbon/5 flex flex-col justify-between hover:shadow-lg hover:shadow-carbon/5 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-salvia-claro text-salvia text-xs font-semibold">Calma & Flexibilidad</span>
+                            <i data-lucide="sun" class="w-6 h-6 text-salvia"></i>
+                        </div>
+                        <h3 class="text-3xl font-semibold text-carbon mb-3">Yoga</h3>
+                        <p class="text-sm text-gris leading-relaxed mb-5">
+                            Secuencias fluidas que unen posturas (asanas), respiración y relajación guiada. Un momento de la semana para bajar revoluciones, soltar el estrés y reconectar con vos.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-carbon/90 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-salvia shrink-0 mt-0.5"></i>
+                                <span><strong>Nivel:</strong> Abierto a todos los niveles.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-salvia shrink-0 mt-0.5"></i>
+                                <span><strong>Beneficios:</strong> Menos estrés, mejor descanso y movilidad.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-salvia shrink-0 mt-0.5"></i>
+                                <span><strong>Qué traer:</strong> Ropa cómoda y mat (si tenés, sino te prestamos).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="filtrarDesdeDisciplina('Yoga')"
+                            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-salvia hover:text-white text-salvia border border-salvia/30 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                        Ver horarios de Yoga
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </article>
+
+                <!-- Tarjeta Danza -->
+                <article class="bg-crema rounded-3xl p-7 border border-carbon/5 flex flex-col justify-between hover:shadow-lg hover:shadow-carbon/5 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-amber-800/10 text-amber-900 text-xs font-semibold">Ritmo & Expresión</span>
+                            <i data-lucide="music" class="w-6 h-6 text-amber-800"></i>
+                        </div>
+                        <h3 class="text-3xl font-semibold text-carbon mb-3">Danza</h3>
+                        <p class="text-sm text-gris leading-relaxed mb-5">
+                            Clases dinámicas para explorar el movimiento, la musicalidad y la expresión libre. Trabajamos coordinación, energía y disfrute en un ambiente cálido y sin juicios.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-carbon/90 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-800 shrink-0 mt-0.5"></i>
+                                <span><strong>Nivel:</strong> Principiante e intermedio.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-800 shrink-0 mt-0.5"></i>
+                                <span><strong>Beneficios:</strong> Energía, coordinación y liberación emocional.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-800 shrink-0 mt-0.5"></i>
+                                <span><strong>Qué traer:</strong> Ropa holgada, medias o descalza y botellita de agua.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="filtrarDesdeDisciplina('Danza')"
+                            class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-amber-800 hover:text-white text-amber-900 border border-amber-800/30 font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                        Ver horarios de Danza
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. SECCIÓN HORARIOS SEMANALES INTERACTIVA  -->
+    <!-- ========================================== -->
+    <section id="horarios" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-terracota">Organizá tu semana</span>
+                    <h2 class="text-4xl sm:text-5xl font-semibold text-carbon mt-2">Horarios Semanales</h2>
+                    <p class="text-gris mt-2">Filtrá por disciplina o por día y reservá tu lugar directo por WhatsApp.</p>
+                </div>
+                <!-- Aviso útil para el dueño del proyecto -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-arena text-xs text-gris">
+                    <i data-lucide="database" class="w-4 h-4 text-terracota shrink-0"></i>
+                    <span>Datos de ejemplo (listos para conectar a Supabase)</span>
+                </div>
+            </div>
+
+            <!-- Controles de Filtro -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-carbon/5 mb-8 space-y-4">
+                <!-- Filtro por Disciplina -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gris mr-2">Disciplina:</span>
+                    <div id="filtros-disciplina" class="flex flex-wrap gap-2">
+                        <!-- Se generan por JS -->
+                    </div>
+                </div>
+                <!-- Filtro por Día -->
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-arena">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gris mr-2">Día:</span>
+                    <div id="filtros-dia" class="flex flex-wrap gap-2">
+                        <!-- Se generan por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grilla de Horarios -->
+            <div id="grilla-horarios" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Las tarjetas de horarios se renderizan dinámicamente acá -->
+            </div>
+
+            <!-- Estado vacío si no hay resultados -->
+            <div id="horarios-vacio" class="hidden text-center py-12 bg-white rounded-3xl border border-carbon/5">
+                <i data-lucide="calendar-x" class="w-10 h-10 text-gris/50 mx-auto mb-3"></i>
+                <p class="text-carbon font-medium">No hay clases cargadas para esa combinación.</p>
+                <button onclick="resetearFiltrosHorarios()" class="mt-3 text-sm text-terracota font-semibold hover:underline">
+                    Mostrar todos los horarios
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. SECCIÓN VIDEOS DE LAS CLASES            -->
+    <!-- ========================================== -->
+    <section id="videos" class="py-20 bg-white border-y border-carbon/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-salvia">Conocé cómo trabajamos</span>
+                    <h2 class="text-4xl sm:text-5xl font-semibold text-carbon mt-2">Videos de las Clases</h2>
+                    <p class="text-gris mt-2">Mirá fragmentos reales de nuestras prácticas para sentir la energía del estudio.</p>
+                </div>
+
+                <!-- Filtros de Video -->
+                <div id="filtros-video" class="flex flex-wrap gap-2">
+                    <!-- Se generan por JS -->
+                </div>
+            </div>
+
+            <!-- Grilla de Videos -->
+            <div id="grilla-videos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Las tarjetas de video se renderizan dinámicamente acá -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. SECCIÓN SOBRE MANTRADANZA Y LA PROFE    -->
+    <!-- ========================================== -->
+    <section id="estudio" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-carbon/5 grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Espacio para Foto de la Profe -->
+                <div class="lg:col-span-5">
+                    <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-arena via-crema to-terracota/20 border border-carbon/10 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                        <div class="w-20 h-20 rounded-full bg-white/80 flex items-center justify-center text-terracota mb-4 shadow-sm">
+                            <i data-lucide="camera" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-serif-title text-2xl font-semibold text-carbon">Foto de la Profe</p>
+                        <p class="text-xs text-gris mt-2 max-w-[220px]">Acá vamos a colocar una foto luminosa de tu mamá dando clase o en el estudio.</p>
+                    </div>
+                </div>
+
+                <!-- Biografía y Enfoque -->
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-terracota">Sobre Mantradanza</span>
+                    <h2 class="text-4xl sm:text-5xl font-semibold text-carbon leading-tight">
+                        Un espacio pensado para moverte con libertad y cuidado.
+                    </h2>
+                    <p class="text-gris leading-relaxed">
+                        Mantradanza nació con la idea de crear un refugio cercano, lejos de la exigencia de los gimnasios tradicionales. Acá cada alumna y alumno encuentra un acompañamiento real, respetando sus tiempos y posibilidades físicas.
+                    </p>
+                    <p class="text-gris leading-relaxed">
+                        Con años de formación y experiencia en <strong>Danza, Pilates y Yoga</strong>, nuestra propuesta integra técnica, respiración y disfrute para que salgas de cada clase sintiéndote más liviana, fuerte y presente.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <a href="https://www.instagram.com/pilates_mantra" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 bg-carbon hover:bg-carbon/90 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            Seguir en @pilates_mantra
+                        </a>
+                        <a id="about-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-terracota hover:text-terracota-oscuro text-sm font-semibold px-4 py-3">
+                            Escribinos tus dudas
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. FOOTER COMPLETO                         -->
+    <!-- ========================================== -->
+    <footer class="bg-carbon text-crema/90 pt-16 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Columna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-terracota/25 flex items-center justify-center text-terracota">
+                            <i data-lucide="flower-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-serif-title text-2xl font-semibold text-white">Mantradanza</span>
+                    </div>
+                    <p class="text-sm text-crema/70 leading-relaxed">
+                        Estudio de Danza, Pilates y Yoga. Movimiento consciente para el bienestar de tu cuerpo y tu mente.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Ubicación y Contacto -->
+                <div>
+                    <h4 class="font-serif-title text-xl font-semibold text-white mb-4">Dónde estamos</h4>
+                    <ul class="space-y-3 text-sm text-crema/75">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracota shrink-0 mt-0.5"></i>
+                            <span>Dirección del estudio (ej: Zona Sur, Buenos Aires - editable)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="instagram" class="w-4 h-4 text-terracota shrink-0"></i>
+                            <a href="https://www.instagram.com/pilates_mantra" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                @pilates_mantra
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-terracota shrink-0"></i>
+                            <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                WhatsApp de consultas
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Accesos rápidos -->
+                <div>
+                    <h4 class="font-serif-title text-xl font-semibold text-white mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-crema/75">
+                        <li><a href="#disciplinas" class="hover:text-white transition-colors">Nuestras Disciplinas</a></li>
+                        <li><a href="#horarios" class="hover:text-white transition-colors">Horarios Semanales</a></li>
+                        <li><a href="#videos" class="hover:text-white transition-colors">Videos de las Clases</a></li>
+                        <li><a href="#estudio" class="hover:text-white transition-colors">Sobre Mantradanza</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-crema/50">
+                <p>© <span id="year"></span> Mantradanza. Todos los derechos reservados.</p>
+                <p>Boceto interactivo listo para conectar con Supabase & Vercel.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- BOTÓN FLOTANTE DE WHATSAPP                 -->
+    <!-- ========================================== -->
+    <a id="floating-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"
+       class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-salvia hover:bg-salvia/90 text-white shadow-lg shadow-carbon/20 flex items-center justify-center transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE VISTA PREVIA DE VIDEO             -->
+    <!-- ========================================== -->
+    <div id="video-modal" class="modal-fade fixed inset-0 z-50 bg-carbon/70 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-carbon/10">
+            <!-- Cabecera del Modal -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-arena">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-disciplina" class="px-3 py-1 rounded-full text-xs font-semibold bg-terracota/15 text-terracota">Disciplina</span>
+                    <span id="modal-duracion" class="text-xs text-gris font-medium">0:00</span>
+                </div>
+                <button onclick="cerrarModalVideo()" aria-label="Cerrar video" class="p-2 rounded-full hover:bg-arena text-gris hover:text-carbon transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Área Simulada del Reproductor (luego será un iframe de YouTube o Reel) -->
+            <div id="modal-player" class="aspect-video bg-gradient-to-br from-carbon to-carbon/85 flex flex-col items-center justify-center text-white p-8 text-center relative">
+                <div class="w-16 h-16 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center mb-4">
+                    <i data-lucide="play" class="w-7 h-7 text-white fill-white ml-1"></i>
+                </div>
+                <p class="text-sm font-medium text-white/90">Vista previa del reproductor de video</p>
+                <p class="text-xs text-white/60 mt-1 max-w-md">Cuando conectemos Supabase, acá se reproducirá automáticamente el video de YouTube o Reel que cargue tu mamá.</p>
+            </div>
+
+            <!-- Descripción de la clase -->
+            <div class="p-6 space-y-3">
+                <h3 id="modal-titulo" class="text-2xl font-semibold text-carbon">Título del video</h3>
+                <p id="modal-descripcion" class="text-sm text-gris leading-relaxed">Descripción de la clase...</p>
+                <div class="pt-3 flex justify-end">
+                    <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-salvia hover:bg-salvia/90 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Quiero probar esta clase
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA JAVASCRIPT (DATOS + INTERACTIVIDAD) -->
+    <!-- ========================================== -->
+    <script>
+        // -----------------------------------------------------------
+        // CONFIGURACIÓN EDITABLE (Cambiar por el número real de tu mamá)
+        // Formato internacional sin '+' ni espacios. Ej: 5491112345678
+        // -----------------------------------------------------------
+        const WHATSAPP_NUMERO = "5491100000000";
+
+        function crearLinkWhatsApp(mensaje) {
+            return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+        }
+
+        // -----------------------------------------------------------
+        // DATOS DE EJEMPLO (Luego vendrán directo desde Supabase)
+        // -----------------------------------------------------------
+        const HORARIOS_DATA = [
+            { id: 1, dia: "Lunes", hora: "09:00 hs", disciplina: "Pilates", nombre: "Pilates Mat & Postura", nivel: "Todos los niveles" },
+            { id: 2, dia: "Lunes", hora: "18:30 hs", disciplina: "Yoga", nombre: "Hatha Yoga Suave", nivel: "Principiante" },
+            { id: 3, dia: "Martes", hora: "10:00 hs", disciplina: "Pilates", nombre: "Pilates Integral", nivel: "Intermedio" },
+            { id: 4, dia: "Martes", hora: "19:00 hs", disciplina: "Danza", nombre: "Danza Expresiva & Ritmo", nivel: "Todos los niveles" },
+            { id: 5, dia: "Miércoles", hora: "09:00 hs", disciplina: "Pilates", nombre: "Pilates Mat & Postura", nivel: "Todos los niveles" },
+            { id: 6, dia: "Miércoles", hora: "18:30 hs", disciplina: "Yoga", nombre: "Yoga Flow & Respiración", nivel: "Todos los niveles" },
+            { id: 7, dia: "Jueves", hora: "10:00 hs", disciplina: "Pilates", nombre: "Pilates Integral", nivel: "Intermedio" },
+            { id: 8, dia: "Jueves", hora: "19:00 hs", disciplina: "Danza", nombre: "Danza Contemporánea", nivel: "Principiante / Intermedio" },
+            { id: 9, dia: "Viernes", hora: "17:30 hs", disciplina: "Yoga", nombre: "Yoga Restaurativo", nivel: "Todos los niveles" },
+            { id: 10, dia: "Sábado", hora: "10:30 hs", disciplina: "Danza", nombre: "Encuentro de Danza & Movimiento", nivel: "Abierto" }
+        ];
+
+        const VIDEOS_DATA = [
+            {
+                id: 1,
+                disciplina: "Pilates",
+                titulo: "Rutina de movilidad de columna y centro",
+                duracion: "01:15",
+                gradiente: "from-[#D7B29D] to-[#B86B4B]",
+                descripcion: "Un fragmento de nuestra clase de Pilates enfocada en descomprimir la espalda baja, activar el abdomen profundo y mejorar la postura diaria."
+            },
+            {
+                id: 2,
+                disciplina: "Yoga",
+                titulo: "Secuencia suave para soltar el estrés",
+                duracion: "01:40",
+                gradiente: "from-[#9FB3A2] to-[#5E7160]",
+                descripcion: "Conectamos respiración consciente con estiramientos fluidos de hombros y caderas. Ideal para terminar el día con calma."
+            },
+            {
+                id: 3,
+                disciplina: "Danza",
+                titulo: "Exploración de ritmo y movimiento libre",
+                duracion: "00:55",
+                gradiente: "from-[#D8C29D] to-[#A67B5B]",
+                descripcion: "Así se vive una clase de Danza en Mantradanza: música, coordinación y espacio para expresarte sin presiones."
+            },
+            {
+                id: 4,
+                disciplina: "Pilates",
+                titulo: "Fortalecimiento con elementos suaves",
+                duracion: "01:25",
+                gradiente: "from-[#C89B82] to-[#8F533A]",
+                descripcion: "Usamos bandas elásticas y pelotas para sumar intensidad controlada sin generar impacto en las articulaciones."
+            },
+            {
+                id: 5,
+                disciplina: "Yoga",
+                titulo: "Respiración guiada y apertura de pecho",
+                duracion: "02:05",
+                gradiente: "from-[#B5C4B7] to-[#4A5C4C]",
+                descripcion: "Práctica recomendada si pasás muchas horas frente a la computadora y querés recuperar flexibilidad y aire."
+            },
+            {
+                id: 6,
+                disciplina: "Danza",
+                titulo: "Coreografía grupal de cierre de mes",
+                duracion: "01:10",
+                gradiente: "from-[#CCA689] to-[#8C5B3E]",
+                descripcion: "Un poquito de lo que armamos entre todas las alumnas en las clases de los martes y jueves."
+            }
+        ];
+
+        // -----------------------------------------------------------
+        // ESTADO DE LOS FILTROS
+        // -----------------------------------------------------------
+        let disciplinaActiva = "Todas";
+        let diaActivo = "Todos";
+        let videoDisciplinaActiva = "Todas";
+
+        const DISCIPLINAS = ["Todas", "Pilates", "Yoga", "Danza"];
+        const DIAS = ["Todos", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+        // Colores de insignia según disciplina
+        function obtenerEstilosBadge(disciplina) {
+            if (disciplina === "Pilates") return "bg-terracota/15 text-terracota";
+            if (disciplina === "Yoga") return "bg-salvia-claro text-salvia";
+            return "bg-amber-800/10 text-amber-900";
+        }
+
+        // -----------------------------------------------------------
+        // RENDERIZADO DE FILTROS Y HORARIOS
+        // -----------------------------------------------------------
+        function renderizarFiltrosHorarios() {
+            const contDisciplina = document.getElementById("filtros-disciplina");
+            contDisciplina.innerHTML = DISCIPLINAS.map(d => {
+                const activo = d === disciplinaActiva;
+                return `
+                    <button onclick="cambiarDisciplina('${d}')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                            activo
+                                ? "bg-terracota text-white shadow-sm"
+                                : "bg-crema text-gris hover:bg-arena hover:text-carbon"
+                        }">
+                        ${d}
+                    </button>
+                `;
+            }).join("");
+
+            const contDia = document.getElementById("filtros-dia");
+            contDia.innerHTML = DIAS.map(dia => {
+                const activo = dia === diaActivo;
+                return `
+                    <button onclick="cambiarDia('${dia}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                            activo
+                                ? "bg-carbon text-white shadow-sm"
+                                : "bg-crema text-gris hover:bg-arena hover:text-carbon"
+                        }">
+                        ${dia}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderizarHorarios() {
+            const filtrados = HORARIOS_DATA.filter(item => {
+                const coincideDisciplina = disciplinaActiva === "Todas" || item.disciplina === disciplinaActiva;
+                const coincideDia = diaActivo === "Todos" || item.dia === diaActivo;
+                return coincideDisciplina && coincideDia;
+            });
+
+            const grilla = document.getElementById("grilla-horarios");
+            const vacio = document.getElementById("horarios-vacio");
+
+            if (filtrados.length === 0) {
+                grilla.innerHTML = "";
+                vacio.classList.remove("hidden");
+                return;
+            }
+
+            vacio.classList.add("hidden");
+            grilla.innerHTML = filtrados.map(clase => {
+                const mensajeWsp = `¡Hola! Me gustaría consultar para reservar un lugar en ${clase.nombre} (${clase.disciplina}) el día ${clase.dia} a las ${clase.hora}.`;
+                const linkWsp = crearLinkWhatsApp(mensajeWsp);
+                const badgeClass = obtenerEstilosBadge(clase.disciplina);
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-carbon/5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}">
+                                    ${clase.disciplina}
+                                </span>
+                                <span class="text-xs font-semibold text-gris bg-crema px-3 py-1 rounded-full">
+                                    ${clase.dia} · ${clase.hora}
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-carbon leading-snug">${clase.nombre}</h3>
+                            <p class="text-xs text-gris mt-1.5 flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-terracota"></i>
+                                Nivel: ${clase.nivel}
+                            </p>
+                        </div>
+
+                        <a href="${linkWsp}" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-2xl bg-crema hover:bg-salvia hover:text-white text-carbon font-medium text-sm transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Reservar por WhatsApp
+                        </a>
+                    </div>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function cambiarDisciplina(nueva) {
+            disciplinaActiva = nueva;
+            renderizarFiltrosHorarios();
+            renderizarHorarios();
+        }
+
+        function cambiarDia(nuevo) {
+            diaActivo = nuevo;
+            renderizarFiltrosHorarios();
+            renderizarHorarios();
+        }
+
+        function resetearFiltrosHorarios() {
+            disciplinaActiva = "Todas";
+            diaActivo = "Todos";
+            renderizarFiltrosHorarios();
+            renderizarHorarios();
+        }
+
+        // Botón desde las tarjetas de "Nuestras Disciplinas"
+        function filtrarDesdeDisciplina(disciplina) {
+            disciplinaActiva = disciplina;
+            diaActivo = "Todos";
+            renderizarFiltrosHorarios();
+            renderizarHorarios();
+            document.getElementById("horarios").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // -----------------------------------------------------------
+        // RENDERIZADO DE VIDEOS Y MODAL
+        // -----------------------------------------------------------
+        function renderizarFiltrosVideo() {
+            const cont = document.getElementById("filtros-video");
+            cont.innerHTML = DISCIPLINAS.map(d => {
+                const activo = d === videoDisciplinaActiva;
+                return `
+                    <button onclick="cambiarFiltroVideo('${d}')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                            activo
+                                ? "bg-salvia text-white shadow-sm"
+                                : "bg-crema text-gris hover:bg-arena hover:text-carbon"
+                        }">
+                        ${d}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderizarVideos() {
+            const filtrados = VIDEOS_DATA.filter(v => videoDisciplinaActiva === "Todas" || v.disciplina === videoDisciplinaActiva);
+            const grilla = document.getElementById("grilla-videos");
+
+            grilla.innerHTML = filtrados.map(video => {
+                const badgeClass = obtenerEstilosBadge(video.disciplina);
+                return `
+                    <article onclick="abrirModalVideo(${video.id})"
+                             class="group cursor-pointer bg-crema rounded-3xl overflow-hidden border border-carbon/5 hover:shadow-lg hover:shadow-carbon/5 transition-all flex flex-col">
+                        <!-- Miniatura estilizada -->
+                        <div class="aspect-video bg-gradient-to-br ${video.gradiente} relative flex items-center justify-center p-6">
+                            <div class="w-14 h-14 rounded-full bg-white/90 group-hover:scale-110 transition-transform flex items-center justify-center shadow-md">
+                                <i data-lucide="play" class="w-6 h-6 text-carbon fill-carbon ml-0.5"></i>
+                            </div>
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-carbon/70 text-white text-xs font-medium backdrop-blur-sm">
+                                ${video.duracion}
+                            </span>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold mb-2 ${badgeClass}">
+                                    ${video.disciplina}
+                                </span>
+                                <h3 class="text-xl font-semibold text-carbon group-hover:text-terracota transition-colors leading-snug">
+                                    ${video.titulo}
+                                </h3>
+                            </div>
+                            <p class="text-xs text-gris mt-3 flex items-center gap-1 font-medium">
+                                Ver detalle de la clase
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </p>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function cambiarFiltroVideo(nueva) {
+            videoDisciplinaActiva = nueva;
+            renderizarFiltrosVideo();
+            renderizarVideos();
+        }
+
+        function abrirModalVideo(id) {
+            const video = VIDEOS_DATA.find(v => v.id === id);
+            if (!video) return;
+
+            document.getElementById("modal-disciplina").textContent = video.disciplina;
+            document.getElementById("modal-disciplina").className = `px-3 py-1 rounded-full text-xs font-semibold ${obtenerEstilosBadge(video.disciplina)}`;
+            document.getElementById("modal-duracion").textContent = video.duracion;
+            document.getElementById("modal-titulo").textContent = video.titulo;
+            document.getElementById("modal-descripcion").textContent = video.descripcion;
+            document.getElementById("modal-whatsapp-btn").href = crearLinkWhatsApp(`¡Hola! Vi el video "${video.titulo}" de ${video.disciplina} en la web y me gustaría consultar para probar una clase.`);
+
+            const modal = document.getElementById("video-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function cerrarModalVideo() {
+            const modal = document.getElementById("video-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Cerrar modal haciendo clic afuera o presionando Escape
+        document.getElementById("video-modal").addEventListener("click", (e) => {
+            if (e.target.id === "video-modal") cerrarModalVideo();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") cerrarModalVideo();
+        });
+
+        // -----------------------------------------------------------
+        // INICIALIZACIÓN GENERAL
+        // -----------------------------------------------------------
+        document.addEventListener("DOMContentLoaded", () => {
+            // Año actual en el footer
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // Links generales de WhatsApp
+            const linkGeneral = crearLinkWhatsApp("¡Hola! Vi la página de Mantradanza y quería consultar por las clases y horarios.");
+            const linkPrueba = crearLinkWhatsApp("¡Hola! Me gustaría coordinar una clase de prueba en Mantradanza.");
+
+            ["nav-whatsapp-btn", "mobile-whatsapp-btn", "about-whatsapp-btn", "footer-whatsapp-btn", "floating-whatsapp-btn"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = linkGeneral;
+            });
+            document.getElementById("hero-prueba-btn").href = linkPrueba;
+
+            // Menú móvil
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            menuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+
+            // Render inicial
+            renderizarFiltrosHorarios();
+            renderizarHorarios();
+            renderizarFiltrosVideo();
+            renderizarVideos();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
